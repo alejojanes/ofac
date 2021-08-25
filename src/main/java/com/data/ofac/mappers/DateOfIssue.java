@@ -1,5 +1,5 @@
 package com.data.ofac.mappers;
 
-public class IDRegDocument {
+public class DateOfIssue {
 
 }

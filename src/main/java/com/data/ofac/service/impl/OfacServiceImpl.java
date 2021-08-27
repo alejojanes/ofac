@@ -1,7 +1,7 @@
 package com.data.ofac.service.impl;
 
 import com.data.ofac.mappers.DateOfIssue;
-import com.data.ofac.mappers.Sanction;
+import com.data.ofac.mappers.Sanctions;
 import com.data.ofac.service.OfacService;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -23,14 +23,14 @@ public class OfacServiceImpl implements OfacService {
   }
 
   public void getData(){
-    //List<EntityPersist> persistList = new ArrayList<>();
     try {
-      JAXBContext context = JAXBContext.newInstance(Sanction.class);
+      JAXBContext context = JAXBContext.newInstance(Sanctions.class);
       Unmarshaller unmarshaller = context.createUnmarshaller();
       URL ur = new URL(url);
-      Sanction sanc = (Sanction) unmarshaller.unmarshal(ur);
+      Sanctions sanc = (Sanctions) unmarshaller.unmarshal(ur);
       DateOfIssue doi = sanc.getDateOfIssue();
 
+      System.out.println("Obtencion de datos "+doi.getYear());
     } catch (JAXBException jaxb) {
       jaxb.printStackTrace();
     } catch (MalformedURLException e) {

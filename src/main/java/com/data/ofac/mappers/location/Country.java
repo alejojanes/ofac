@@ -1,7 +1,5 @@
-package com.data.ofac.mappers;
+package com.data.ofac.mappers.location;
 
-import java.io.Serializable;
-import javax.persistence.Id;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlAttribute;
@@ -13,12 +11,14 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-@XmlRootElement(name = "Locations")
+@XmlRootElement(name = "LocationCountry", namespace = "http://www.un.org/sanctions/1.0")
 @XmlAccessorType(XmlAccessType.FIELD)
-public class Location implements Serializable {
+public class Country {
 
-  @Id
-  @XmlAttribute()
-  private int locationId;
+  @XmlAttribute(name = "CountryID")
+  private int countryId=0;
+
+  @XmlAttribute(name = "CountryRelevanceID")
+  private int countryRelevance=0;
 
 }

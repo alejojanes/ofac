@@ -1,6 +1,8 @@
 package com.data.ofac.mappers;
 
+import com.data.ofac.mappers.distinctparties.DistinctParties;
 import com.data.ofac.mappers.location.Locations;
+import com.data.ofac.mappers.referencevalues.ReferenceValueSet;
 import com.data.ofac.mappers.regdocument.RegDocuments;
 import com.data.ofac.mappers.profilerelation.ProfileRelationships;
 import com.data.ofac.mappers.sanctionentry.SanctionsEntries;
@@ -22,6 +24,9 @@ public class Sanctions {
   @XmlElementRef(name = "DateOfIssue",type = DateOfIssue.class)
   private DateOfIssue dateOfIssue;
 
+  @XmlElementRef(name = "ReferenceValueSets",type = ReferenceValueSet.class)
+  private ReferenceValueSet referenceValueSet;
+
   @XmlElementRef(name = "Locations",type = Locations.class)
   private Locations locations;
 
@@ -33,5 +38,8 @@ public class Sanctions {
 
   @XmlElementRef(name = "SanctionsEntries",type = SanctionsEntries.class)
   private SanctionsEntries sanctionsEntries;
+
+  @XmlElementRef(name = "DistinctParties",type = DistinctParties.class)
+  private DistinctParties distinctParties;
 
 }

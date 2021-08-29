@@ -1,10 +1,10 @@
-package com.data.ofac.mappers.location;
+package com.data.ofac.mappers.referencevalues;
 
-import javax.persistence.Id;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlAttribute;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlValue;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -12,11 +12,17 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-@XmlRootElement(name = "LocationAreaCode", namespace = "http://www.un.org/sanctions/1.0")
+@XmlRootElement(name = "Country", namespace = "http://www.un.org/sanctions/1.0")
 @XmlAccessorType(XmlAccessType.FIELD)
-public class AreaCode {
+public class Country {
 
-  @XmlAttribute(name = "AreaCodeID")
-  private int areaCodeID=0;
+  @XmlAttribute(name = "ID")
+  private int countryId=0;
+
+  @XmlAttribute(name = "ISO2")
+  private String iso="";
+
+  @XmlValue
+  private String countryName="";
 
 }

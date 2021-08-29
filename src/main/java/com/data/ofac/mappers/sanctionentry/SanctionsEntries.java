@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 @XmlRootElement(name = "SanctionsEntries",namespace = "http://www.un.org/sanctions/1.0")
 public class SanctionsEntries {
 
-  @XmlElement(name = "SanctionEntry", namespace = "http://www.un.org/sanctions/1.0")
+  @XmlElement(name = "SanctionsEntry", namespace = "http://www.un.org/sanctions/1.0")
   private List<SanctionEntry> sanctionEntries;
 
   public List<SanctionEntry> getSanctionEntries(){return sanctionEntries;}

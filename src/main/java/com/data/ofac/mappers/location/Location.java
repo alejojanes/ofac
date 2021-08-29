@@ -23,11 +23,11 @@ public class Location implements Serializable {
   @XmlAttribute(name = "ID")
   private int locationId=0;
 
-  @XmlElementRef(name = "AreaCode",type = AreaCode.class)
-  private AreaCode areaCode;
+  @XmlElementRef(name = "AreaCode",type = AreaCodeLoc.class)
+  private AreaCodeLoc areaCode;
 
-  @XmlElementRef(name = "Country",type = Country.class)
-  private Country country;
+  @XmlElementRef(name = "Country",type = CountryLoc.class)
+  private CountryLoc country;
 
   @XmlElementRef(name = "Part",type = LocationPart.class)
   private List<LocationPart> locationPart;

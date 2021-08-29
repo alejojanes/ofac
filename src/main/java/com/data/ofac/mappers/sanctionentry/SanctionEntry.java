@@ -1,6 +1,5 @@
 package com.data.ofac.mappers.sanctionentry;
 
-import com.data.ofac.mappers.profilerelation.ProfileRelationships;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -18,6 +17,9 @@ import lombok.NoArgsConstructor;
 public class SanctionEntry {
 
   @XmlElementRef(name = "EntryEvent",type = EntryEvent.class)
-  private List<EntryEvent> entryEvents;
+  private EntryEvent entryEvents;
+
+  @XmlElementRef(name = "SanctiosMeasure",type = Measure.class)
+  private List<Measure> measure;
 
 }

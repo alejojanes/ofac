@@ -2,6 +2,7 @@ package com.data.ofac.mappers.location;
 
 import java.io.Serializable;
 import java.util.List;
+import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -19,17 +20,16 @@ import lombok.NoArgsConstructor;
 @XmlAccessorType(XmlAccessType.FIELD)
 public class Location implements Serializable {
 
-  @Id
   @XmlAttribute(name = "ID")
   private int locationId=0;
 
-  @XmlElementRef(name = "AreaCode",type = AreaCodeLoc.class)
+  @XmlElementRef(name = "LocationAreaCode",type = AreaCodeLoc.class)
   private AreaCodeLoc areaCode;
 
-  @XmlElementRef(name = "Country",type = CountryLoc.class)
+  @XmlElementRef(name = "LocationCountry",type = CountryLoc.class)
   private CountryLoc country;
 
-  @XmlElementRef(name = "Part",type = LocationPart.class)
+  @XmlElementRef(name = "LocationPart",type = LocationPart.class)
   private List<LocationPart> locationPart;
 
 }

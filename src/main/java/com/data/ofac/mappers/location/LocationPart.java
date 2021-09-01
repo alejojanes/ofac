@@ -1,5 +1,7 @@
 package com.data.ofac.mappers.location;
 
+import javax.persistence.Entity;
+import javax.persistence.Id;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlAttribute;
@@ -19,7 +21,7 @@ public class LocationPart {
   @XmlAttribute(name = "LocPartTypeID")
   private int locPartTypeId=0;
 
-  @XmlElementRef(name = "PartValue",type = PartValue.class)
+  @XmlElementRef(name = "LocationPartValue",type = PartValue.class)
   private PartValue partValue;
 
 }

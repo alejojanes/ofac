@@ -14,8 +14,8 @@ import lombok.NoArgsConstructor;
 public class Locations {
 
   @XmlElement(name = "Location", namespace = "http://www.un.org/sanctions/1.0")
-  private List<Location> locations=null;
+  private List<Location> location=null;
 
-  public List<Location> getLocations(){return locations;}
+  public List<Location> getLocations(){return location;}
 
 }

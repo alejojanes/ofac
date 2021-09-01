@@ -81,6 +81,37 @@ public class ReferenceValueSet {
   @XmlElementRef(name = "OrganisationValues",type = OrganisationValues.class)
   private OrganisationValues organisationValues;
 
+  @XmlElementRef(name = "PartySubTypeValues",type = PartySubTypeValues.class)
+  private PartySubTypeValues partySubTypeValues;
 
+  @XmlElementRef(name = "PartyTypeValues",type = PartyTypeValues.class)
+  private PartyTypeValues partyTypeValues;
+
+  @XmlElementRef(name = "RelationQualityValues",type = RelationQualityValues.class)
+  private RelationQualityValues relationQualityValues;
+
+  @XmlElementRef(name = "RelationTypeValues",type = RelationTypeValues.class)
+  private RelationTypeValues relationTypeValues;
+
+  @XmlElementRef(name = "ReliabilityValues",type = ReliabilityValues.class)
+  private ReliabilityValues reliabilityValues;
+
+  @XmlElementRef(name = "SanctionsProgramValues",type = SanctionsProgramValues.class)
+  private SanctionsProgramValues sanctionsProgramValues;
+
+  @XmlElementRef(name = "SanctionsTypeValues",type = SanctionsTypeValues.class)
+  private SanctionsTypeValues sanctionsTypeValues;
+
+  @XmlElementRef(name = "ScriptValues",type = ScriptValues.class)
+  private ScriptValues scriptValues;
+
+  @XmlElementRef(name = "ScriptStatusValues",type = ScriptStatusValues.class)
+  private ScriptStatusValues scriptStatusValues;
+
+  @XmlElementRef(name = "SubsidiaryBodyValues",type = SubsidiaryBodyValues.class)
+  private SubsidiaryBodyValues subsidiaryBodyValues;
+
+  @XmlElementRef(name = "ValidityValues",type = ValidityValues.class)
+  private ValidityValues validityValues;
 
 }

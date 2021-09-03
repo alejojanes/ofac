@@ -17,7 +17,7 @@ public class RegDocumentsPersist {
   @Id
   private int regDocumentId;
   private int docType;
-  private int identity;
+  private int regDocumentIdentity;
   private int IssuedBy;
   private int validity;
   private String registrationNumber;

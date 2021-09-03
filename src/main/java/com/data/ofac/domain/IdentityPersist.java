@@ -4,7 +4,6 @@ import java.io.Serializable;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
-import javax.xml.bind.annotation.XmlAttribute;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
@@ -19,7 +18,7 @@ public class IdentityPersist implements Serializable {
   @Id
   private int identityId;
   private int profileId;
-  private String primary;
+  private String identityPrimary;
   private String falseValue;
 
 }

@@ -5,7 +5,6 @@ import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.IdClass;
 import javax.persistence.Table;
-import javax.xml.bind.annotation.XmlAttribute;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
@@ -24,7 +23,7 @@ public class AliasPersist implements Serializable {
   private int documentNameId;
   private int identityId;
   private int aliasType;
-  private String primary;
+  private String documentNamePrimary;
   private String lowQuality;
 
 }

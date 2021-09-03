@@ -1,5 +1,22 @@
 package com.data.ofac.domain.subdomain;
 
-public class CountryRelPersist {
+import java.io.Serializable;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
+
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name = "ofac_countryrel")
+public class CountryRelPersist implements Serializable {
+
+  @Id
+  private int countryRelevanceId;
+  private String countryRelevanceName;
 
 }

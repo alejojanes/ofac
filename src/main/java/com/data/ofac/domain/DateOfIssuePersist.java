@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 public class DateOfIssuePersist implements Serializable {
 
   @Id
-  private int calendarType;
+  private int calendartype;
   private String year;
   private String month;
   private String day;

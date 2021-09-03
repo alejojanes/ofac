@@ -21,6 +21,9 @@ public class ReferenceValueSet {
   @XmlElementRef(name = "AreaCodeValues",type = AreaCodeValues.class)
   private AreaCodeValues areaCodeValues;
 
+  @XmlElementRef(name = "CalendarTypeValues",type = CalendarTypeValues.class)
+  private CalendarTypeValues calendarTypeValues;
+
   @XmlElementRef(name = "CountryValues",type = CountryValues.class)
   private CountryValues countryValues;
 

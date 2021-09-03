@@ -1,5 +1,22 @@
 package com.data.ofac.domain.subdomain;
 
-public class RelQualityPersist {
+import java.io.Serializable;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
+
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name = "ofac_relquality")
+public class RelQualityPersist implements Serializable {
+
+  @Id
+  private int relationQualityId;
+  private String relationQualityName;
 
 }

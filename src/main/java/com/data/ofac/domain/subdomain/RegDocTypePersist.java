@@ -1,5 +1,22 @@
 package com.data.ofac.domain.subdomain;
 
-public class RegDocTypePersist {
+import java.io.Serializable;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
+
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name = "ofac_regdoctype")
+public class RegDocTypePersist implements Serializable {
+
+  @Id
+  private int iDRegDocTypeId;
+  private String iDRegDocTypeName;
 
 }

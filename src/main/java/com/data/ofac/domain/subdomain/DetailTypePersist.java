@@ -1,5 +1,22 @@
 package com.data.ofac.domain.subdomain;
 
-public class DetailTypePersist {
+import java.io.Serializable;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
+
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name = "ofac_detailtype")
+public class DetailTypePersist implements Serializable {
+
+  @Id
+  private int detailTypeId;
+  private String detailTypeName;
 
 }

@@ -1,5 +1,6 @@
 package com.data.ofac.mappers.referencevalues;
 
+import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElementRef;
@@ -16,6 +17,6 @@ import lombok.NoArgsConstructor;
 public class DetailTypeValues {
 
   @XmlElementRef(name = "DetailType",type = DetailType.class)
-  private DetailType detailType;
+  private List<DetailType> detailType;
 
 }

@@ -17,7 +17,6 @@ public class FeatureGroupPersist implements Serializable {
 
   @Id
   private int featureGroupId;
-  private int featureTypeGroupId;
   private String featureTypeGroupName;
 
 }

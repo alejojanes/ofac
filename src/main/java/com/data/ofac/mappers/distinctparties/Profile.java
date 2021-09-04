@@ -26,7 +26,7 @@ public class Profile {
   @XmlElementRef(name = "Identity",type = Identity.class)
   private Identity identity;
 
-  @XmlElementRef(name = "Feature",type = Feature.class)
-  private List<Feature> features;
+  @XmlElementRef(name = "Feature",type = FeatureParty.class)
+  private List<FeatureParty> features;
 
 }

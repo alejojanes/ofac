@@ -20,7 +20,5 @@ public class LocationPersist implements Serializable {
   private int areaCodeID;
   private int countryId;
   private int countryRelevance;
-  private int locPartTypeId;
-  private String nameLocation;
 
 }

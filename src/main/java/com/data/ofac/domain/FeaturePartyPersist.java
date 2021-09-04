@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "ofac_namepart")
-public class FeaturePersist implements Serializable {
+@Table(name = "ofac_featureparty")
+public class FeaturePartyPersist implements Serializable {
 
   @Id
   private int featureId;

@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "ofac_namepart")
+@Table(name = "ofac_nameparttype")
 public class NamePartTypePersist implements Serializable {
 
   @Id

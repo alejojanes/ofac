@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @XmlRootElement(name = "Feature", namespace = "http://www.un.org/sanctions/1.0")
 @XmlAccessorType(XmlAccessType.FIELD)
-public class Feature {
+public class FeatureParty {
 
   @XmlAttribute(name = "ID")
   private int featureId=0;

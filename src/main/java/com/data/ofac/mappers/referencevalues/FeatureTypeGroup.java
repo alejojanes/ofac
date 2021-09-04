@@ -19,9 +19,6 @@ public class FeatureTypeGroup {
   @XmlAttribute(name = "ID")
   private int featureGroupId = 0;
 
-  @XmlAttribute(name = "FeatureTypeGroupID")
-  private int featureTypeGroupId = 0;
-
   @XmlValue
   private String featureTypeGroupName="";
 

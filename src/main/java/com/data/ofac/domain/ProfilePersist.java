@@ -21,7 +21,7 @@ public class ProfilePersist implements Serializable {
   private int toId;
   private int typeId;
   private int qualityId;
-  private String former;
+  private boolean former;
   private int sanctionId;
 
 }

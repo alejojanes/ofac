@@ -17,7 +17,7 @@ public class RelTypePersist implements Serializable {
 
   @Id
   private int relationTypeId;
-  private boolean Symmetrical;
+  private boolean symmetrical;
   private String relationTypeName;
 
 }

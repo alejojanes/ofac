@@ -18,7 +18,8 @@ public class IdentityPersist implements Serializable {
   @Id
   private int identityId;
   private int profileId;
-  private String identityPrimary;
-  private String falseValue;
+  private int fixedRef;
+  private boolean identityPrimary;
+  private boolean falseValue;
 
 }

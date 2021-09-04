@@ -1,8 +1,10 @@
 package com.data.ofac.repository;
 
-import com.data.ofac.domain.NamePartGroupPersist;
+import com.data.ofac.domain.DocumentedNamePersist;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
 
-public interface NamePartGroupRepository extends CrudRepository<NamePartGroupPersist, Long> {
+@Repository
+public interface NamePartGroupRepository extends CrudRepository<DocumentedNamePersist, Long> {
 
 }

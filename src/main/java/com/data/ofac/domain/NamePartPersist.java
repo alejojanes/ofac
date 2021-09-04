@@ -19,7 +19,7 @@ public class NamePartPersist implements Serializable {
   private int partGroup;
   private int script;
   private int scriptStatus;
-  private String relationshipID;
+  private boolean acronym;
   private String value;
   private int documentNameId;
 

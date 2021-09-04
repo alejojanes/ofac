@@ -23,7 +23,7 @@ public class AliasPersist implements Serializable {
   private int documentNameId;
   private int identityId;
   private int aliasType;
-  private String documentNamePrimary;
-  private String lowQuality;
+  private boolean aliasPrimary;
+  private boolean lowQuality;
 
 }

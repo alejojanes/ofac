@@ -26,7 +26,7 @@ public class NamePartValue {
   private int scriptStatus=0;
 
   @XmlAttribute(name = "Acronym")
-  private boolean relationshipID=false;
+  private boolean acronym=false;
 
   @XmlValue
   private String value;

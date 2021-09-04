@@ -12,12 +12,13 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "ofac_namepartgroup")
-public class NamePartGroupPersist implements Serializable {
+@Table(name = "ofac_documentedname")
+public class DocumentedNamePersist implements Serializable {
 
   @Id
-  private int namePartGroupId;
-  private int namePartTypeId;
+  private int documentID;
+  private int docFixedRef;
+  private int docNameStatus;
   private int identityId;
 
 }

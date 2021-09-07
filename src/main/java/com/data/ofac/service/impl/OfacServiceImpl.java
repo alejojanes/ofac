@@ -337,6 +337,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveAliasType(List<AliasType> aliasTypePersists){
+    log.info("Guardando AliasType");
     List<AliasTypePersist> aliasList = new ArrayList<>();
     for(AliasType at : aliasTypePersists){
       AliasTypePersist aliasTypePersist = AliasTypePersist.builder()
@@ -351,6 +352,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveAreaCode(List<AreaCode> areaCodes){
+    log.info("Guardando AreaCode");
     List<AreaCodePersist> codeList = new ArrayList<>();
     for(AreaCode ac : areaCodes){
       AreaCodePersist acp = AreaCodePersist.builder()
@@ -367,6 +369,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveCalendar(CalendarType calendarType){
+    log.info("Guardando Calendar");
     CalendarPersist cp = CalendarPersist.builder()
         .calendarTypeId(calendarType.getCalendarTypeId())
         .calendarName(calendarType.getCalendarName())
@@ -376,6 +379,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveCountry(List<Country> countries, CountryRelevance countryRelevance){
+    log.info("Guardando Country");
     List<CountryPersist> countryPersists = new ArrayList<>();
     for(Country cou : countries){
       CountryPersist cop = CountryPersist.builder()
@@ -396,6 +400,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveDecisionMaking(DecisionMakingBody makingBody){
+    log.info("Guardando DecisionMaking");
     DecisionPersist dp = DecisionPersist.builder()
         .decisionMakingId(makingBody.getDecisionMakingId())
         .organisationId(makingBody.getOrganisationId())
@@ -405,6 +410,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveDetailRef(List<DetailReference> detailReferences){
+    log.info("Guardando DetailReferences");
     List<DetailRefPersist> detailRefPersists = new ArrayList<>();
     for(DetailReference dtr : detailReferences){
       DetailRefPersist drp = DetailRefPersist.builder()
@@ -418,6 +424,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveDetailType(List<DetailType> detailTypes){
+    log.info("Guardando DetailType");
     List<DetailTypePersist> detailTypePersists = new ArrayList<>();
     for(DetailType dt : detailTypes){
       DetailTypePersist dtp = DetailTypePersist.builder()
@@ -430,6 +437,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveDocNameStatus(List<DocNameStatus> docNameStatuses){
+    log.info("Guardando DocNameStatus");
     List<DocNamePersist> docNamePersists = new ArrayList<>();
     for(DocNameStatus dns : docNameStatuses){
       DocNamePersist dnp = DocNamePersist.builder()
@@ -442,6 +450,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveEntryEventType(EntryEventType entryEventType){
+    log.info("Guardando EntryEvent");
     EntryEventTypePersist eep = EntryEventTypePersist.builder()
         .entryEventTypeId(entryEventType.getEntryEventTypeId())
         .entryEventTypeName(entryEventType.getEntryEventTypeName())
@@ -451,6 +460,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveFeatureType(List<FeatureType> featureTypes){
+    log.info("Guardando FeatureType");
     List<FeatureTypePersist> featureTypePersists = new ArrayList<>();
     for (FeatureType ft : featureTypes){
       FeatureTypePersist ftp = FeatureTypePersist.builder()
@@ -465,6 +475,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveFeatureGroup(FeatureTypeGroup featureTypeGroup){
+    log.info("Guardando FeatureGroup");
     FeatureGroupPersist fgp = FeatureGroupPersist.builder()
         .featureGroupId(featureTypeGroup.getFeatureGroupId())
         .featureTypeGroupName(featureTypeGroup.getFeatureTypeGroupName())
@@ -474,6 +485,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveRegDocType(List<IDRegDocDateType> idRegDocDateTypes){
+    log.info("Guardando RegDocType");
     List<RegDocTypePersist> regDocTypePersists = new ArrayList<>();
     for(IDRegDocDateType rdt : idRegDocDateTypes){
       RegDocTypePersist rdtp = RegDocTypePersist.builder()
@@ -486,6 +498,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveIdentityFeature(IdentityFeatureLinkType ifl){
+    log.info("Guardando IdentityFeature");
     IdentityFeaturePersist ifp = IdentityFeaturePersist.builder()
         .identityFeatureLinkTypeId(ifl.getIdentityFeatureLinkTypeId())
         .identityFeatureLinkTypeName(ifl.getIdentityFeatureLinkTypeName())
@@ -494,6 +507,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveLegalBasis(List<LegalBasis> legalBases){
+    log.info("Guardando LegalBasis");
     List<LegalBasisPersist> basisPersists = new ArrayList<>();
     for(LegalBasis lb : legalBases){
       LegalBasisPersist lbp = LegalBasisPersist.builder()
@@ -508,6 +522,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveLegalBasisType(LegalBasisType lbt){
+    log.info("Guardando LegalBasisType");
     LegalBasisTypePersist lbtp = LegalBasisTypePersist.builder()
         .legalBasisTypeId(lbt.getLegalBasisTypeId())
         .legalBasisTypeName(lbt.getLegalBasisTypeName())
@@ -516,6 +531,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveList(List<ListVal> listValues){
+    log.info("Guardando List");
     List<ListPersist> lpl = new ArrayList<>() ;
     for(ListVal lv : listValues){
       ListPersist lp = ListPersist.builder()
@@ -528,6 +544,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveLocPartType(List<LocPartType> locPartTypes){
+    log.info("Guardando LocPartType");
     List<LocPartPersist> locPartPersists = new ArrayList<>();
     for(LocPartType lpt : locPartTypes){
       LocPartPersist lptp = LocPartPersist.builder()
@@ -540,6 +557,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveLocPartStatus(LocPartValueStatus locPartValueStatus){
+    log.info("Guardando LocPartStatus");
     LocPartValueStatusPersist locPartValueStatusPersist = LocPartValueStatusPersist.builder()
         .locPartValueStatusId(locPartValueStatus.getLocPartValueStatusId())
         .locPartValueStatusName(locPartValueStatus.getLocPartValueStatusName())
@@ -549,6 +567,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveLocPartValType(LocPartValueType locPartValueType){
+    log.info("Guardando LocPartValType");
     LocPartValueTypePersist locPartValueTypePersist = LocPartValueTypePersist.builder()
         .locPartValueTypeId(locPartValueType.getLocPartValueTypeId())
         .locPartValueTypeName(locPartValueType.getLocPartValueTypeName())
@@ -558,6 +577,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveNamePartType(List<NamePartType> namePartTypes){
+    log.info("Guardando NamePartType");
     List<NamePartTypePersist> namePartPersists = new ArrayList<>();
     for(NamePartType npt : namePartTypes){
       NamePartTypePersist npp = NamePartTypePersist.builder()
@@ -570,6 +590,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveOrg(Organisation org){
+    log.info("Guardando Organisation");
     OrgPersist orgPersist = OrgPersist.builder()
         .organisationId(org.getOrganisationId())
         .organisationName(org.getOrganisationName())
@@ -580,6 +601,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void savePartSubType(List<PartySubType> partySubTypes){
+    log.info("Guardando PartSubType");
     List<PartySubtypePersist> subtypePersists = new ArrayList<>();
     for(PartySubType pst : partySubTypes){
       PartySubtypePersist pstp = PartySubtypePersist.builder()
@@ -593,6 +615,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void savePartyType(List<PartyType> partyTypes){
+    log.info("Guardando PartyType");
     List<PartyTypePersist> partyTypePersists = new ArrayList<>();
     for(PartyType pt : partyTypes){
       PartyTypePersist ptp = PartyTypePersist.builder()
@@ -605,6 +628,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveRelQuality(List<RelationQuality> rqs){
+    log.info("Guardando RelationQuality");
     List<RelQualityPersist> rqps = new ArrayList<>();
     for(RelationQuality rq : rqs){
       RelQualityPersist rqp = RelQualityPersist.builder()
@@ -617,6 +641,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveRelationType(List<RelationType> relationTypes){
+    log.info("Guardando RelationType");
     List<RelTypePersist> relTypePersists = new ArrayList<>();
     for(RelationType rt : relationTypes){
       RelTypePersist rtp = RelTypePersist.builder()
@@ -630,6 +655,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveReliability(List<Reliability> reliabilities){
+    log.info("Guardando Reliability");
     List<ReliabilityPersist> reliabilityPersists = new ArrayList<>();
     for(Reliability rel : reliabilities){
       ReliabilityPersist relp = ReliabilityPersist.builder()
@@ -642,6 +668,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveSanctionProg(List<SanctionsProgram> sanctionsPrograms){
+    log.info("Guardando SanctionProgram");
     List<SanctionProgPersist> sanctionProgPersists = new ArrayList<>();
     for(SanctionsProgram sp : sanctionsPrograms){
       SanctionProgPersist spp = SanctionProgPersist.builder()
@@ -655,6 +682,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveSanctionType(List<SanctionsType> sanctionsTypes){
+    log.info("Guardando SanctionType");
     List<SanctionTypePersist> sanctionTypePersists = new ArrayList<>();
     for(SanctionsType sct : sanctionsTypes){
       SanctionTypePersist sctp = SanctionTypePersist.builder()
@@ -667,6 +695,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveScript(List<Script> scripts){
+    log.info("Guardando Script");
     List<ScriptPersist> scriptPersists = new ArrayList<>();
     for(Script sc : scripts){
       ScriptPersist scp = ScriptPersist.builder()
@@ -680,6 +709,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveScriptStatus(ScriptStatus scriptStatus){
+    log.info("Guardando ScriptStatus");
     ScriptStatusPersist scst = ScriptStatusPersist.builder()
         .scriptStatusId(scriptStatus.getScriptStatusId())
         .scriptStatusName(scriptStatus.getScriptStatusName())
@@ -688,6 +718,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveSubsidiary(SubsidiaryBody subsidiaryBody){
+    log.info("Guardando Subsidiary");
     SubsidiaryPersist subp = SubsidiaryPersist.builder()
         .subsidiaryBodyId(subsidiaryBody.getSubsidiaryBodyId())
         .notional(subsidiaryBody.isNotional())
@@ -698,6 +729,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveValidity(List<Validity> validities){
+    log.info("Guardando Validity");
     List<ValidityPersist> validityPersists = new ArrayList<>();
     for(Validity v : validities) {
       ValidityPersist vp = ValidityPersist.builder()
@@ -729,7 +761,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveLocationPart(List<LocationPart> locationParts, int locationId){
-
+    log.info("Guardando LocationPart");
     List<LocationPartPersist> locationPartPersists = new ArrayList<>();
     for (LocationPart lop : locationParts) {
       LocationPartPersist lopp = LocationPartPersist.builder()
@@ -743,6 +775,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveRegDocuments(List<RegDocument> regDocuments){
+    log.info("Guardando RegDocuments");
     List<RegDocumentsPersist> regDocumentsPersists = new ArrayList<>();
     for(RegDocument reg : regDocuments){
       RegDocumentsPersist rgdp = RegDocumentsPersist.builder()
@@ -760,6 +793,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveProfileRelation(List<ProfileRelationship> profileRelationships){
+    log.info("Guardando ProfileRelation");
     List<ProfilePersist> profilePersists =  new ArrayList<>();
     for(ProfileRelationship prel : profileRelationships){
       ProfilePersist prop = ProfilePersist.builder()
@@ -777,7 +811,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveDistinctParty(List<DistinctParty> distinctParties){
-
+    log.info("Guardando DistinctParty");
     for(DistinctParty dp : distinctParties){
 
       saveProfile(dp.getProfile(), dp.getFixedRef());
@@ -793,6 +827,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveProfile(Profile profile, int distinctPartyId){
+    log.info("Guardando Profile");
     ProfilePartyPersist prpp = ProfilePartyPersist.builder()
         .profileId(profile.getProfileId())
         .partySubType(profile.getPartySubType())
@@ -802,6 +837,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveIdentity(Identity identity, int profileId){
+    log.info("Guardando Identity");
     IdentityPersist ip = IdentityPersist.builder()
         .identityId(identity.getIdentityId())
         .profileId(profileId)
@@ -812,7 +848,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveAlias(List<Alias> aliasList, int identityId){
-
+    log.info("Guardando Alias");
     for(Alias al : aliasList){
       AliasPersist alp = AliasPersist.builder()
           .fixedRef(al.getFixedRef())
@@ -829,6 +865,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveDocumentedName(DocumentedName dn, int alId){
+    log.info("Guardando DocumentedName");
     DocumentedNamePersist dnp = DocumentedNamePersist.builder()
         .documentID(dn.getDocumentID())
         .docFixedRef(dn.getDocFixedRef())
@@ -845,6 +882,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveNamePart(List<NamePartValue> namePartValues, int dni){
+    log.info("Guardando NamePart");
     for(NamePartValue dnpart : namePartValues){
       NamePartPersist npp = NamePartPersist.builder()
           .partGroup(dnpart.getPartGroup())
@@ -859,6 +897,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveSanctionEntry(List<SanctionEntry> sanctionEntries){
+    log.info("Guardando SanctionEntry");
     List<SanctionEntryPersist> sanctionEntryPersists = new ArrayList<>();
     for(SanctionEntry se : sanctionEntries){
       SanctionEntryPersist sep = SanctionEntryPersist.builder()
@@ -873,6 +912,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveEntryEvent(EntryEvent entryEvent){
+    log.info("Guardando EntryEvent");
     EntryEventPersist eep = EntryEventPersist.builder()
         .entryId(entryEvent.getEntryId())
         .eventType(entryEvent.getEventType())
@@ -887,6 +927,7 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveEntryMeasure(List<Measure> measures){
+    log.info("Guardando EntryMeasure");
     List<MeasurePersist> measurePersists =  new ArrayList<>();
     for(Measure mes : measures){
       MeasurePersist mep =  MeasurePersist.builder()

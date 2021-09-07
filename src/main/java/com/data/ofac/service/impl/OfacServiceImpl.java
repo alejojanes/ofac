@@ -3,12 +3,17 @@ package com.data.ofac.service.impl;
 import com.data.ofac.domain.AliasPersist;
 import com.data.ofac.domain.DateOfIssuePersist;
 import com.data.ofac.domain.DistinctPartyPersist;
+import com.data.ofac.domain.DocumentedNamePersist;
+import com.data.ofac.domain.EntryEventPersist;
 import com.data.ofac.domain.IdentityPersist;
 import com.data.ofac.domain.LocationPartPersist;
 import com.data.ofac.domain.LocationPersist;
+import com.data.ofac.domain.MeasurePersist;
 import com.data.ofac.domain.NamePartPersist;
 import com.data.ofac.domain.ProfilePartyPersist;
 import com.data.ofac.domain.ProfilePersist;
+import com.data.ofac.domain.RegDocumentsPersist;
+import com.data.ofac.domain.SanctionEntryPersist;
 import com.data.ofac.domain.subdomain.AliasTypePersist;
 import com.data.ofac.domain.subdomain.AreaCodePersist;
 import com.data.ofac.domain.subdomain.CalendarPersist;
@@ -18,7 +23,7 @@ import com.data.ofac.domain.subdomain.DecisionPersist;
 import com.data.ofac.domain.subdomain.DetailRefPersist;
 import com.data.ofac.domain.subdomain.DetailTypePersist;
 import com.data.ofac.domain.subdomain.DocNamePersist;
-import com.data.ofac.domain.subdomain.EntryEventPersist;
+import com.data.ofac.domain.subdomain.EntryEventTypePersist;
 import com.data.ofac.domain.subdomain.FeatureGroupPersist;
 import com.data.ofac.domain.subdomain.FeatureTypePersist;
 import com.data.ofac.domain.subdomain.IdentityFeaturePersist;
@@ -46,7 +51,10 @@ import com.data.ofac.mappers.DateOfIssue;
 import com.data.ofac.mappers.Sanctions;
 import com.data.ofac.mappers.distinctparties.Alias;
 import com.data.ofac.mappers.distinctparties.DistinctParty;
+import com.data.ofac.mappers.distinctparties.DocumentedName;
+import com.data.ofac.mappers.distinctparties.DocumentedNamePart;
 import com.data.ofac.mappers.distinctparties.Identity;
+import com.data.ofac.mappers.distinctparties.NamePartValue;
 import com.data.ofac.mappers.distinctparties.Profile;
 import com.data.ofac.mappers.location.Location;
 import com.data.ofac.mappers.location.LocationPart;
@@ -68,7 +76,6 @@ import com.data.ofac.mappers.referencevalues.IdentityFeatureLinkType;
 import com.data.ofac.mappers.referencevalues.LegalBasis;
 import com.data.ofac.mappers.referencevalues.LegalBasisType;
 import com.data.ofac.mappers.referencevalues.ListVal;
-import com.data.ofac.mappers.referencevalues.ListValues;
 import com.data.ofac.mappers.referencevalues.LocPartType;
 import com.data.ofac.mappers.referencevalues.LocPartValueStatus;
 import com.data.ofac.mappers.referencevalues.LocPartValueType;
@@ -85,11 +92,24 @@ import com.data.ofac.mappers.referencevalues.Script;
 import com.data.ofac.mappers.referencevalues.ScriptStatus;
 import com.data.ofac.mappers.referencevalues.SubsidiaryBody;
 import com.data.ofac.mappers.referencevalues.Validity;
+import com.data.ofac.mappers.regdocument.RegDocument;
+import com.data.ofac.mappers.sanctionentry.EntryEvent;
+import com.data.ofac.mappers.sanctionentry.Measure;
+import com.data.ofac.mappers.sanctionentry.SanctionEntry;
+import com.data.ofac.repository.AliasRepository;
 import com.data.ofac.repository.DateOfIssueRepository;
 import com.data.ofac.repository.DistinctPartyRepository;
+import com.data.ofac.repository.DocumentedNameRepository;
+import com.data.ofac.repository.EntryEventRepository;
+import com.data.ofac.repository.IdentityRepository;
 import com.data.ofac.repository.LocationPartRepository;
 import com.data.ofac.repository.LocationRepository;
+import com.data.ofac.repository.MeasureRepository;
+import com.data.ofac.repository.NamePartRepository;
+import com.data.ofac.repository.ProfilePartyRepository;
 import com.data.ofac.repository.ProfileRepository;
+import com.data.ofac.repository.RegDocumentsRepository;
+import com.data.ofac.repository.SanctionEntryRepository;
 import com.data.ofac.repository.referencesrepository.AliasTypeRepository;
 import com.data.ofac.repository.referencesrepository.AreaCodeRepository;
 import com.data.ofac.repository.referencesrepository.CalendarRepository;
@@ -99,7 +119,7 @@ import com.data.ofac.repository.referencesrepository.DecisionRepository;
 import com.data.ofac.repository.referencesrepository.DetailRefRepository;
 import com.data.ofac.repository.referencesrepository.DetailTypeRepository;
 import com.data.ofac.repository.referencesrepository.DocNameRepository;
-import com.data.ofac.repository.referencesrepository.EntryEventRepository;
+import com.data.ofac.repository.referencesrepository.EntryEventTypeRepository;
 import com.data.ofac.repository.referencesrepository.FeatureGroupRepository;
 import com.data.ofac.repository.referencesrepository.FeatureTypeRepository;
 import com.data.ofac.repository.referencesrepository.IdentityFeatureRepository;
@@ -164,7 +184,7 @@ public class OfacServiceImpl implements OfacService {
   @Autowired
   private DocNameRepository docNameRepository;
   @Autowired
-  private EntryEventRepository entryEventRepository;
+  private EntryEventTypeRepository entryEventTypeRepository;
   @Autowired
   private FeatureTypeRepository featureTypeRepository;
   @Autowired
@@ -211,16 +231,32 @@ public class OfacServiceImpl implements OfacService {
   private SubsidiaryRepository subsidiaryRepository;
   @Autowired
   private ValidityRepository validityRepository;
-
   @Autowired
   private ProfileRepository profileRepository;
-
   @Autowired
   private LocationPartRepository locationPartRepository;
   @Autowired
   private LocationRepository locationRepository;
   @Autowired
   private DistinctPartyRepository distinctPartyRepository;
+  @Autowired
+  private ProfilePartyRepository profilePartyRepository;
+  @Autowired
+  private IdentityRepository identityRepository;
+  @Autowired
+  private AliasRepository aliasRepository;
+  @Autowired
+  private DocumentedNameRepository documentedNameRepository;
+  @Autowired
+  private NamePartRepository namePartRepository;
+  @Autowired
+  private RegDocumentsRepository regDocumentsRepository;
+  @Autowired
+  private SanctionEntryRepository sanctionEntryRepository;
+  @Autowired
+  private EntryEventRepository entryEventRepository;
+  @Autowired
+  private MeasureRepository measureRepository;
 
 
   @Override
@@ -274,8 +310,10 @@ public class OfacServiceImpl implements OfacService {
 
       saveProfileRelation(sanc.getProfileRelationships().getProfileRelationships());
       saveDistinctParty(sanc.getDistinctParties().getDistinctPartyList());
+      saveRegDocuments(sanc.getRegDocuments().getRegDocuments());
+      saveSanctionEntry(sanc.getSanctionsEntries().getSanctionEntries());
 
-      //saveLocation(sanc.getLocations().getLocations());
+      saveLocation(sanc.getLocations().getLocations());
 
 
       System.out.println("Datos Guardados!!");
@@ -404,12 +442,12 @@ public class OfacServiceImpl implements OfacService {
   }
 
   private void saveEntryEventType(EntryEventType entryEventType){
-    EntryEventPersist eep = EntryEventPersist.builder()
+    EntryEventTypePersist eep = EntryEventTypePersist.builder()
         .entryEventTypeId(entryEventType.getEntryEventTypeId())
         .entryEventTypeName(entryEventType.getEntryEventTypeName())
         .build();
 
-    entryEventRepository.save(eep);
+    entryEventTypeRepository.save(eep);
   }
 
   private void saveFeatureType(List<FeatureType> featureTypes){
@@ -671,6 +709,56 @@ public class OfacServiceImpl implements OfacService {
     validityRepository.saveAll(validityPersists);
   }
 
+  // FIN REFERENCES VALUES
+
+  private void saveLocation(List<Location> locations){
+    log.info("Guardando Location");
+    List<LocationPersist> locationPersists = new ArrayList<>();
+    for(Location l : locations){
+      LocationPersist locp = LocationPersist.builder()
+          .locationId(l.getLocationId())
+          .areaCodeID(l.getAreaCode()==null ? 0 : l.getAreaCode().getAreaCodeID())
+          .countryId(l.getCountry()==null ? 0 : l.getCountry().getCountryId())
+          .countryRelevance(l.getCountry()==null ? 0 : l.getCountry().getCountryRelevance())
+          .build();
+      locationRepository.save(locp);
+      if(l.getLocationPart() != null) {
+        saveLocationPart(l.getLocationPart(), l.getLocationId());
+      }
+    }
+  }
+
+  private void saveLocationPart(List<LocationPart> locationParts, int locationId){
+
+    List<LocationPartPersist> locationPartPersists = new ArrayList<>();
+    for (LocationPart lop : locationParts) {
+      LocationPartPersist lopp = LocationPartPersist.builder()
+          .locPartTypeId(lop.getLocPartTypeId())
+          .locationId(locationId)
+          .nameLocation(lop.getPartValue().getNameLocation())
+          .build();
+      locationPartPersists.add(lopp);
+    }
+    locationPartRepository.saveAll(locationPartPersists);
+  }
+
+  private void saveRegDocuments(List<RegDocument> regDocuments){
+    List<RegDocumentsPersist> regDocumentsPersists = new ArrayList<>();
+    for(RegDocument reg : regDocuments){
+      RegDocumentsPersist rgdp = RegDocumentsPersist.builder()
+          .regDocumentId(reg.getRegDocumentId())
+          .docType(reg.getDocType())
+          .regDocumentIdentity(reg.getIdentity())
+          .issuedBy(reg.getIssuedBy())
+          .validity(reg.getValidity())
+          .registrationNumber(reg.getRegistrationNumber())
+          .nameId(reg.getNameReference().getNameId())
+          .build();
+      regDocumentsPersists.add(rgdp);
+    }
+    regDocumentsRepository.saveAll(regDocumentsPersists);
+  }
+
   private void saveProfileRelation(List<ProfileRelationship> profileRelationships){
     List<ProfilePersist> profilePersists =  new ArrayList<>();
     for(ProfileRelationship prel : profileRelationships){
@@ -688,43 +776,11 @@ public class OfacServiceImpl implements OfacService {
     profileRepository.saveAll(profilePersists);
   }
 
-  private void saveLocationPart(List<LocationPart> locationParts, int locationId){
-
-      List<LocationPartPersist> locationPartPersists = new ArrayList<>();
-      for (LocationPart lop : locationParts) {
-        LocationPartPersist lopp = LocationPartPersist.builder()
-            .locPartTypeId(lop.getLocPartTypeId())
-            .locationId(locationId)
-            .nameLocation(lop.getPartValue().getNameLocation())
-            .build();
-        locationPartPersists.add(lopp);
-      }
-      locationPartRepository.saveAll(locationPartPersists);
-  }
-
-  private void saveLocation(List<Location> locations){
-    log.info("Guardando Location");
-    List<LocationPersist> locationPersists = new ArrayList<>();
-    for(Location l : locations){
-      if(l.getLocationPart() != null) {
-        saveLocationPart(l.getLocationPart(), l.getLocationId());
-      }
-      LocationPersist locp = LocationPersist.builder()
-          .locationId(l.getLocationId())
-          .areaCodeID(l.getAreaCode()==null ? 0 : l.getAreaCode().getAreaCodeID())
-          .countryId(l.getCountry()==null ? 0 : l.getCountry().getCountryId())
-          .countryRelevance(l.getCountry()==null ? 0 : l.getCountry().getCountryRelevance())
-          .build();
-      locationRepository.save(locp);
-    }
-    //locationRepository.saveAll(locationPersists);
-  }
-
   private void saveDistinctParty(List<DistinctParty> distinctParties){
 
     for(DistinctParty dp : distinctParties){
 
-      saveProfile(dp.getProfile());
+      saveProfile(dp.getProfile(), dp.getFixedRef());
       saveIdentity(dp.getProfile().getIdentity(),dp.getProfile().getProfileId());
       saveAlias(dp.getProfile().getIdentity().getAlias(),dp.getProfile().getIdentity().getIdentityId());
 
@@ -736,13 +792,13 @@ public class OfacServiceImpl implements OfacService {
     }
   }
 
-  private void saveProfile(Profile profile){
+  private void saveProfile(Profile profile, int distinctPartyId){
     ProfilePartyPersist prpp = ProfilePartyPersist.builder()
         .profileId(profile.getProfileId())
         .partySubType(profile.getPartySubType())
-        .identityId(profile.getIdentity().getIdentityId())
+        .distinctPartyId(distinctPartyId)
         .build();
-
+    profilePartyRepository.save(prpp);
   }
 
   private void saveIdentity(Identity identity, int profileId){
@@ -752,11 +808,11 @@ public class OfacServiceImpl implements OfacService {
         .identityPrimary(identity.isPrimary())
         .falseValue(identity.isFalseValue())
         .build();
-
+    identityRepository.save(ip);
   }
 
   private void saveAlias(List<Alias> aliasList, int identityId){
-    List<AliasPersist> aliasPersists = new ArrayList<>();
+
     for(Alias al : aliasList){
       AliasPersist alp = AliasPersist.builder()
           .fixedRef(al.getFixedRef())
@@ -766,11 +822,86 @@ public class OfacServiceImpl implements OfacService {
           .aliasPrimary(al.isPrimary())
           .lowQuality(al.isLowQuality())
           .build();
+
+      aliasRepository.save(alp);
+      saveDocumentedName(al.getDocumentedName(),al.getFixedRef());
     }
   }
 
-  private void saveDocumented(){
+  private void saveDocumentedName(DocumentedName dn, int alId){
+    DocumentedNamePersist dnp = DocumentedNamePersist.builder()
+        .documentID(dn.getDocumentID())
+        .docFixedRef(dn.getDocFixedRef())
+        .docNameStatus(dn.getDocNameStatus())
+        .aliasId(alId)
+        .build();
+
+    documentedNameRepository.save(dnp);
+
+    for(DocumentedNamePart np : dn.getDocumentedNameParts()){
+      saveNamePart(np.getNamePartValues(),dn.getDocumentID());
+    }
 
   }
+
+  private void saveNamePart(List<NamePartValue> namePartValues, int dni){
+    for(NamePartValue dnpart : namePartValues){
+      NamePartPersist npp = NamePartPersist.builder()
+          .partGroup(dnpart.getPartGroup())
+          .script(dnpart.getScript())
+          .scriptStatus(dnpart.getScriptStatus())
+          .acronym(dnpart.isAcronym())
+          .value(dnpart.getValue())
+          .documentNameId(dni)
+          .build();
+      namePartRepository.save(npp);
+    }
+  }
+
+  private void saveSanctionEntry(List<SanctionEntry> sanctionEntries){
+    List<SanctionEntryPersist> sanctionEntryPersists = new ArrayList<>();
+    for(SanctionEntry se : sanctionEntries){
+      SanctionEntryPersist sep = SanctionEntryPersist.builder()
+          .entryId(se.getEntryId())
+          .profileId(se.getProfileId())
+          .listId(se.getListId())
+          .build();
+      sanctionEntryRepository.save(sep);
+      saveEntryEvent(se.getEntryEvents());
+      saveEntryMeasure(se.getMeasure());
+    }
+  }
+
+  private void saveEntryEvent(EntryEvent entryEvent){
+    EntryEventPersist eep = EntryEventPersist.builder()
+        .entryId(entryEvent.getEntryId())
+        .eventType(entryEvent.getEventType())
+        .legalBasis(entryEvent.getLegalBasis())
+        .calendarType(entryEvent.getEntryDate().getCalendarType())
+        .year(entryEvent.getEntryDate().getMonth())
+        .month(entryEvent.getEntryDate().getMonth())
+        .day(entryEvent.getEntryDate().getDay())
+        .build();
+    entryEventRepository.save(eep);
+
+  }
+
+  private void saveEntryMeasure(List<Measure> measures){
+    List<MeasurePersist> measurePersists =  new ArrayList<>();
+    for(Measure mes : measures){
+      MeasurePersist mep =  MeasurePersist.builder()
+          .measureId(mes.getMeasureId())
+          .calendarTypeID(mes.getDatePeriod().getCalendarTypeID())
+          .sanctionTypeId(mes.getTypeId())
+          .yearFixed(mes.getDatePeriod().isYearFixed())
+          .monthFixed(mes.getDatePeriod().isMonthFixed())
+          .dayFixed(mes.getDatePeriod().isDayFixed())
+          .comment(mes.getComment())
+          .build();
+      measurePersists.add(mep);
+    }
+    measureRepository.saveAll(measurePersists);
+  }
+
 
 }

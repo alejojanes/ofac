@@ -1,10 +1,10 @@
 package com.data.ofac.repository.referencesrepository;
 
-import com.data.ofac.domain.subdomain.EntryEventPersist;
+import com.data.ofac.domain.subdomain.EntryEventTypePersist;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface EntryEventRepository extends CrudRepository<EntryEventPersist,Long> {
+public interface EntryEventTypeRepository extends CrudRepository<EntryEventTypePersist,Long> {
 
 }

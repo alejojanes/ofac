@@ -19,6 +19,6 @@ public class DocumentedNamePersist implements Serializable {
   private int documentID;
   private int docFixedRef;
   private int docNameStatus;
-  private int identityId;
+  private int aliasId;
 
 }

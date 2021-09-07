@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 public class DatePeriod {
 
   @XmlAttribute(name = "CalendarTypeID")
-  private int typeID=0;
+  private int calendarTypeID=0;
 
   @XmlAttribute(name = "YearFixed")
   private boolean yearFixed=false;

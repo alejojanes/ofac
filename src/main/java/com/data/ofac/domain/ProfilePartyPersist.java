@@ -18,6 +18,6 @@ public class ProfilePartyPersist implements Serializable {
   @Id
   private int profileId;
   private int partySubType;
-  private int identityId;
+  private int distinctPartyId;
 
 }

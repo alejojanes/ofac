@@ -1,4 +1,4 @@
-package com.data.ofac.domain.subdomain;
+package com.data.ofac.domain;
 
 import java.io.Serializable;
 import javax.persistence.Entity;
@@ -12,11 +12,12 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "ofac_entryevent")
-public class EntryEventPersist implements Serializable {
+@Table(name = "ofac_sanctionentry")
+public class SanctionEntryPersist implements Serializable {
 
   @Id
-  private int entryEventTypeId;
-  private String entryEventTypeName;
+  private int entryId;
+  private int profileId;
+  private int listId;
 
 }

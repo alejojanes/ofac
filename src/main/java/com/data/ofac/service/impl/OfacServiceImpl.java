@@ -144,8 +144,11 @@ import com.data.ofac.repository.referencesrepository.ScriptStatusRepository;
 import com.data.ofac.repository.referencesrepository.SubsidiaryRepository;
 import com.data.ofac.repository.referencesrepository.ValidityRepository;
 import com.data.ofac.service.OfacService;
+import java.io.IOException;
+import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.JAXBContext;
@@ -258,6 +261,14 @@ public class OfacServiceImpl implements OfacService {
   @Autowired
   private MeasureRepository measureRepository;
 
+
+  @Override
+  public Integer validateUrl() throws IOException {
+    URL route = new URL(url);
+    HttpURLConnection huc = (HttpURLConnection) route.openConnection();
+
+    return huc.getResponseCode();
+  }
 
   @Override
   public void saveOfac() {
@@ -892,7 +903,11 @@ public class OfacServiceImpl implements OfacService {
           .value(dnpart.getValue())
           .documentNameId(dni)
           .build();
-      namePartRepository.save(npp);
+      try {
+        namePartRepository.save(npp);
+      }catch (Exception e){
+        e.printStackTrace();
+      }
     }
   }
 

@@ -614,15 +614,17 @@ public class OfacServiceImpl implements OfacService {
   private void savePartSubType(List<PartySubType> partySubTypes){
     log.info("Guardando PartSubType");
     List<PartySubtypePersist> subtypePersists = new ArrayList<>();
-    for(PartySubType pst : partySubTypes){
-      PartySubtypePersist pstp = PartySubtypePersist.builder()
-          .partySubTypeId(pst.getPartySubTypeId())
-          .partySubTypeName(pst.getPartySubTypeName())
-          .partyTypeID(pst.getPartyTypeID())
-          .build();
-      subtypePersists.add(pstp);
-    }
-    partySubtypeRepository.saveAll(subtypePersists);
+    partySubTypes.stream().map(this::getPartySubtypePersist).parallel().forEach(partySubtypeRepository::save);
+  }
+
+
+  private PartySubtypePersist getPartySubtypePersist(PartySubType pst) {
+    PartySubtypePersist pstp = PartySubtypePersist.builder()
+        .partySubTypeId(pst.getPartySubTypeId())
+        .partySubTypeName(pst.getPartySubTypeName())
+        .partyTypeID(pst.getPartyTypeID())
+        .build();
+    return pstp;
   }
 
   private void savePartyType(List<PartyType> partyTypes){
@@ -756,85 +758,91 @@ public class OfacServiceImpl implements OfacService {
 
   private void saveLocation(List<Location> locations){
     log.info("Guardando Location");
-    List<LocationPersist> locationPersists = new ArrayList<>();
-    for(Location l : locations){
-      LocationPersist locp = LocationPersist.builder()
-          .locationId(l.getLocationId())
-          .areaCodeID(l.getAreaCode()==null ? 0 : l.getAreaCode().getAreaCodeID())
-          .countryId(l.getCountry()==null ? 0 : l.getCountry().getCountryId())
-          .countryRelevance(l.getCountry()==null ? 0 : l.getCountry().getCountryRelevance())
-          .build();
-      locationRepository.save(locp);
-      if(l.getLocationPart() != null) {
-        saveLocationPart(l.getLocationPart(), l.getLocationId());
-      }
+    locations.stream().peek(this::hasLocationPart).map(this::getLocationPersist).parallel().forEach(locationRepository::save);
+  }
+
+  private void hasLocationPart(Location l) {
+    if(l.getLocationPart() != null) {
+      saveLocationPart(l.getLocationPart(), l.getLocationId());
     }
+  }
+
+  private LocationPersist getLocationPersist(Location l) {
+    LocationPersist locp = LocationPersist.builder()
+        .locationId(l.getLocationId())
+        .areaCodeID(l.getAreaCode()==null ? 0 : l.getAreaCode().getAreaCodeID())
+        .countryId(l.getCountry()==null ? 0 : l.getCountry().getCountryId())
+        .countryRelevance(l.getCountry()==null ? 0 : l.getCountry().getCountryRelevance())
+        .build();
+    return locp;
   }
 
   private void saveLocationPart(List<LocationPart> locationParts, int locationId){
     log.info("Guardando LocationPart");
-    List<LocationPartPersist> locationPartPersists = new ArrayList<>();
-    for (LocationPart lop : locationParts) {
-      LocationPartPersist lopp = LocationPartPersist.builder()
-          .locPartTypeId(lop.getLocPartTypeId())
-          .locationId(locationId)
-          .nameLocation(lop.getPartValue().getNameLocation())
-          .build();
-      locationPartPersists.add(lopp);
-    }
-    locationPartRepository.saveAll(locationPartPersists);
+    locationParts.stream().map(locationPart ->
+       getLocationPartPersist(locationId, locationPart)
+    ).parallel().forEach(locationPartRepository::save);
+  }
+
+  private LocationPartPersist getLocationPartPersist(int locationId, LocationPart locationPart) {
+    return LocationPartPersist.builder()
+                .locPartTypeId(locationPart.getLocPartTypeId())
+                .locationId(locationId)
+                .nameLocation(locationPart.getPartValue().getNameLocation())
+                .build();
   }
 
   private void saveRegDocuments(List<RegDocument> regDocuments){
     log.info("Guardando RegDocuments");
-    List<RegDocumentsPersist> regDocumentsPersists = new ArrayList<>();
-    for(RegDocument reg : regDocuments){
-      RegDocumentsPersist rgdp = RegDocumentsPersist.builder()
-          .regDocumentId(reg.getRegDocumentId())
-          .docType(reg.getDocType())
-          .regDocumentIdentity(reg.getIdentity())
-          .issuedBy(reg.getIssuedBy())
-          .validity(reg.getValidity())
-          .registrationNumber(reg.getRegistrationNumber())
-          .nameId(reg.getNameReference().getNameId())
-          .build();
-      regDocumentsPersists.add(rgdp);
-    }
-    regDocumentsRepository.saveAll(regDocumentsPersists);
+    regDocuments.stream().map(this::getRegDocumentsPersist).parallel().forEach(regDocumentsRepository::save);
+  }
+
+  private RegDocumentsPersist getRegDocumentsPersist(RegDocument reg) {
+    RegDocumentsPersist rgdp = RegDocumentsPersist.builder()
+        .regDocumentId(reg.getRegDocumentId())
+        .docType(reg.getDocType())
+        .regDocumentIdentity(reg.getIdentity())
+        .issuedBy(reg.getIssuedBy())
+        .validity(reg.getValidity())
+        .registrationNumber(reg.getRegistrationNumber())
+        .nameId(reg.getNameReference().getNameId())
+        .build();
+    return rgdp;
   }
 
   private void saveProfileRelation(List<ProfileRelationship> profileRelationships){
     log.info("Guardando ProfileRelation");
-    List<ProfilePersist> profilePersists =  new ArrayList<>();
-    for(ProfileRelationship prel : profileRelationships){
-      ProfilePersist prop = ProfilePersist.builder()
-          .relationshipID(prel.getRelationshipID())
-          .fromId(prel.getFromId())
-          .toId(prel.getToId())
-          .typeId(prel.getTypeId())
-          .qualityId(prel.getQualityId())
-          .former(prel.isFormer())
-          .sanctionId(prel.getSanctionId())
-          .build();
-      profilePersists.add(prop);
-    }
-    profileRepository.saveAll(profilePersists);
+    profileRelationships.stream().map(this::getProfilePersist).parallel().forEach(profileRepository::save);
+  }
+
+  private ProfilePersist getProfilePersist(ProfileRelationship prel) {
+    ProfilePersist prop = ProfilePersist.builder()
+        .relationshipID(prel.getRelationshipID())
+        .fromId(prel.getFromId())
+        .toId(prel.getToId())
+        .typeId(prel.getTypeId())
+        .qualityId(prel.getQualityId())
+        .former(prel.isFormer())
+        .sanctionId(prel.getSanctionId())
+        .build();
+    return prop;
   }
 
   private void saveDistinctParty(List<DistinctParty> distinctParties){
     log.info("Guardando DistinctParty");
-    for(DistinctParty dp : distinctParties){
+    distinctParties.stream().parallel()
+            .peek(dp ->saveProfile(dp.getProfile(), dp.getFixedRef()))
+            .peek(dp -> saveIdentity(dp.getProfile().getIdentity(),dp.getProfile().getProfileId()))
+            .peek(dp -> saveAlias(dp.getProfile().getIdentity().getAlias(),dp.getProfile().getIdentity().getIdentityId()))
+            .map(this::getDistinctPartyPersist).forEach(distinctPartyRepository::save);
+  }
 
-      saveProfile(dp.getProfile(), dp.getFixedRef());
-      saveIdentity(dp.getProfile().getIdentity(),dp.getProfile().getProfileId());
-      saveAlias(dp.getProfile().getIdentity().getAlias(),dp.getProfile().getIdentity().getIdentityId());
-
-      DistinctPartyPersist dpp = DistinctPartyPersist.builder()
-          .fixedRef(dp.getFixedRef())
-          .profileId(dp.getProfile().getProfileId())
-          .build();
-      distinctPartyRepository.save(dpp);
-    }
+  private DistinctPartyPersist getDistinctPartyPersist(DistinctParty dp) {
+    DistinctPartyPersist dpp = DistinctPartyPersist.builder()
+        .fixedRef(dp.getFixedRef())
+        .profileId(dp.getProfile().getProfileId())
+        .build();
+    return dpp;
   }
 
   private void saveProfile(Profile profile, int distinctPartyId){
@@ -894,36 +902,37 @@ public class OfacServiceImpl implements OfacService {
 
   private void saveNamePart(List<NamePartValue> namePartValues, int dni){
     log.info("Guardando NamePart");
-    for(NamePartValue dnpart : namePartValues){
-      NamePartPersist npp = NamePartPersist.builder()
-          .partGroup(dnpart.getPartGroup())
-          .script(dnpart.getScript())
-          .scriptStatus(dnpart.getScriptStatus())
-          .acronym(dnpart.isAcronym())
-          .value(dnpart.getValue())
-          .documentNameId(dni)
-          .build();
-      try {
-        namePartRepository.save(npp);
-      }catch (Exception e){
-        e.printStackTrace();
-      }
-    }
+    namePartValues.stream().map(dnpart -> getNamePartPersist(dni, dnpart)).parallel().forEach(namePartRepository::save);
+  }
+
+  private NamePartPersist getNamePartPersist(int dni, NamePartValue dnpart) {
+    NamePartPersist npp = NamePartPersist.builder()
+        .partGroup(dnpart.getPartGroup())
+        .script(dnpart.getScript())
+        .scriptStatus(dnpart.getScriptStatus())
+        .acronym(dnpart.isAcronym())
+        .value(dnpart.getValue())
+        .documentNameId(dni)
+        .documentNameId(dni)
+        .build();
+    return npp;
   }
 
   private void saveSanctionEntry(List<SanctionEntry> sanctionEntries){
     log.info("Guardando SanctionEntry");
-    List<SanctionEntryPersist> sanctionEntryPersists = new ArrayList<>();
-    for(SanctionEntry se : sanctionEntries){
-      SanctionEntryPersist sep = SanctionEntryPersist.builder()
-          .entryId(se.getEntryId())
-          .profileId(se.getProfileId())
-          .listId(se.getListId())
-          .build();
-      sanctionEntryRepository.save(sep);
-      saveEntryEvent(se.getEntryEvents());
-      saveEntryMeasure(se.getMeasure());
-    }
+    sanctionEntries.stream()
+            .peek(se -> saveEntryEvent(se.getEntryEvents()))
+            .peek(se ->  saveEntryMeasure(se.getMeasure()))
+            .map(this::getSanctionEntryPersist).parallel().forEach(sanctionEntryRepository::save);
+  }
+
+  private SanctionEntryPersist getSanctionEntryPersist(SanctionEntry se) {
+    SanctionEntryPersist sep = SanctionEntryPersist.builder()
+        .entryId(se.getEntryId())
+        .profileId(se.getProfileId())
+        .listId(se.getListId())
+        .build();
+    return sep;
   }
 
   private void saveEntryEvent(EntryEvent entryEvent){
@@ -943,20 +952,19 @@ public class OfacServiceImpl implements OfacService {
 
   private void saveEntryMeasure(List<Measure> measures){
     log.info("Guardando EntryMeasure");
-    List<MeasurePersist> measurePersists =  new ArrayList<>();
-    for(Measure mes : measures){
-      MeasurePersist mep =  MeasurePersist.builder()
-          .measureId(mes.getMeasureId())
-          .calendarTypeID(mes.getDatePeriod().getCalendarTypeID())
-          .sanctionTypeId(mes.getTypeId())
-          .yearFixed(mes.getDatePeriod().isYearFixed())
-          .monthFixed(mes.getDatePeriod().isMonthFixed())
-          .dayFixed(mes.getDatePeriod().isDayFixed())
-          .comment(mes.getComment())
-          .build();
-      measurePersists.add(mep);
-    }
-    measureRepository.saveAll(measurePersists);
+    measures.stream().map(this::getMeasurePersist).parallel().forEach(measureRepository::save);
+  }
+
+  private MeasurePersist getMeasurePersist(Measure mes) {
+    return MeasurePersist.builder()
+        .measureId(mes.getMeasureId())
+        .calendarTypeID(mes.getDatePeriod().getCalendarTypeID())
+        .sanctionTypeId(mes.getTypeId())
+        .yearFixed(mes.getDatePeriod().isYearFixed())
+        .monthFixed(mes.getDatePeriod().isMonthFixed())
+        .dayFixed(mes.getDatePeriod().isDayFixed())
+        .comment(mes.getComment())
+        .build();
   }
 
 

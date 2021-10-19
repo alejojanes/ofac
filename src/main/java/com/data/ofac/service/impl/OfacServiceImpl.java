@@ -72,6 +72,7 @@ import com.data.ofac.mappers.referencevalues.EntryEventType;
 import com.data.ofac.mappers.referencevalues.FeatureType;
 import com.data.ofac.mappers.referencevalues.FeatureTypeGroup;
 import com.data.ofac.mappers.referencevalues.IDRegDocDateType;
+import com.data.ofac.mappers.referencevalues.IDRegDocType;
 import com.data.ofac.mappers.referencevalues.IdentityFeatureLinkType;
 import com.data.ofac.mappers.referencevalues.LegalBasis;
 import com.data.ofac.mappers.referencevalues.LegalBasisType;
@@ -292,7 +293,7 @@ public class OfacServiceImpl implements OfacService {
           .getDecisionMakingBody());
       saveDetailRef(sanc.getReferenceValueSet().getDetailReferenceValues().getDetailReference());
       saveFeatureType(sanc.getReferenceValueSet().getFeatureTypeValues().getFeatureTypes());
-      saveRegDocType(sanc.getReferenceValueSet().getIdRegDocDateTypeValues().getIdRegDocDateType());
+      saveRegDocType(sanc.getReferenceValueSet().getIdRegDocTypeValues().getIdRegDocType());
       saveLegalBasis(sanc.getReferenceValueSet().getLegalBasisValues().getLegalBases());
       saveSanctionProg(sanc.getReferenceValueSet().getSanctionsProgramValues().getSanctionsPrograms());
       saveDetailType(sanc.getReferenceValueSet().getDetailTypeValues().getDetailType());
@@ -495,13 +496,13 @@ public class OfacServiceImpl implements OfacService {
     featureGroupRepository.save(fgp);
   }
 
-  private void saveRegDocType(List<IDRegDocDateType> idRegDocDateTypes){
+  private void saveRegDocType(List<IDRegDocType> idRegDocTypes){
     log.info("Guardando RegDocType");
     List<RegDocTypePersist> regDocTypePersists = new ArrayList<>();
-    for(IDRegDocDateType rdt : idRegDocDateTypes){
+    for(IDRegDocType rdt : idRegDocTypes){
       RegDocTypePersist rdtp = RegDocTypePersist.builder()
-          .iDRegDocTypeId(rdt.getIDRegDocDateTypeId())
-          .iDRegDocTypeName(rdt.getIDRegDocDateTypeName())
+          .iDRegDocTypeId(rdt.getIDRegDocTypeId())
+          .iDRegDocTypeName(rdt.getIDRegDocTypeName())
           .build();
       regDocTypePersists.add(rdtp);
     }

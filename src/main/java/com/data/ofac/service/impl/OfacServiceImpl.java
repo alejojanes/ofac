@@ -8,6 +8,7 @@ import com.data.ofac.domain.EntryEventPersist;
 import com.data.ofac.domain.IdentityPersist;
 import com.data.ofac.domain.LocationPartPersist;
 import com.data.ofac.domain.LocationPersist;
+import com.data.ofac.domain.MasterNamePartGroupPersist;
 import com.data.ofac.domain.MeasurePersist;
 import com.data.ofac.domain.NamePartPersist;
 import com.data.ofac.domain.ProfilePartyPersist;
@@ -54,6 +55,8 @@ import com.data.ofac.mappers.distinctparties.DistinctParty;
 import com.data.ofac.mappers.distinctparties.DocumentedName;
 import com.data.ofac.mappers.distinctparties.DocumentedNamePart;
 import com.data.ofac.mappers.distinctparties.Identity;
+import com.data.ofac.mappers.distinctparties.MasterNamePartGroup;
+import com.data.ofac.mappers.distinctparties.NamePartGroup;
 import com.data.ofac.mappers.distinctparties.NamePartValue;
 import com.data.ofac.mappers.distinctparties.Profile;
 import com.data.ofac.mappers.location.Location;
@@ -104,6 +107,7 @@ import com.data.ofac.repository.EntryEventRepository;
 import com.data.ofac.repository.IdentityRepository;
 import com.data.ofac.repository.LocationPartRepository;
 import com.data.ofac.repository.LocationRepository;
+import com.data.ofac.repository.MasterNamePartGroupRepository;
 import com.data.ofac.repository.MeasureRepository;
 import com.data.ofac.repository.NamePartRepository;
 import com.data.ofac.repository.ProfilePartyRepository;
@@ -252,6 +256,8 @@ public class OfacServiceImpl implements OfacService {
   private DocumentedNameRepository documentedNameRepository;
   @Autowired
   private NamePartRepository namePartRepository;
+  @Autowired
+  private MasterNamePartGroupRepository masterNamePartGroupRepository;
   @Autowired
   private RegDocumentsRepository regDocumentsRepository;
   @Autowired
@@ -864,6 +870,23 @@ public class OfacServiceImpl implements OfacService {
         .falseValue(identity.isFalseValue())
         .build();
     identityRepository.save(ip);
+
+    saveNamePartGroups(identity.getNamePartGroups().getMasterNamePartGroups(),identity.getIdentityId());
+
+  }
+
+  private void saveNamePartGroups(List<MasterNamePartGroup> masterNamePartGroups,int identityId){
+    for(MasterNamePartGroup partGroup : masterNamePartGroups){
+      for(NamePartGroup namePartGroup : partGroup.getNamePartGroups()){
+        MasterNamePartGroupPersist groupPersist = MasterNamePartGroupPersist.builder()
+            .namePartGroupId(namePartGroup.getNamePartGroupId())
+            .namePartTypeId(namePartGroup.getNamePartTypeId())
+            .identityID(identityId)
+            .build();
+        masterNamePartGroupRepository.save(groupPersist);
+      }
+    }
+
   }
 
   private void saveAlias(List<Alias> aliasList, int identityId){

@@ -1,4 +1,4 @@
-package com.data.ofac.prueba;
+package com.data.ofac.Prueba;
 
 public class victor {
 }
